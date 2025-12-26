@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Divya & Me 💕</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: #ffd6e8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .card {
+        width: 80%;
+        max-width: 900px;
+        height: 400px;
+        background: white;
+        border-radius: 20px;
+        display: flex;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        overflow: hidden;
+    }
+
+    .left {
+        width: 50%;
+        background: url("https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e") center/cover no-repeat;
+    }
+
+    .right {
+        width: 50%;
+        padding: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .note {
+        font-size: 20px;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    .note span {
+        color: #ff4d6d;
+        font-weight: bold;
+    }
+
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+        from {
+            transform: translateY(-100px) rotate(0deg);
+        }
+        to {
+            transform: translateY(100vh) rotate(360deg);
+        }
+    }
+</style>
+</head>
+
+<body onclick="confettiBlast()">
+
+<div class="card">
+    <div class="left"></div>
+    <div class="right">
+        <div class="note">
+            <span>Divya</span> ❤️<br><br>
+            Meeting you was fate, becoming your friend was a choice,  
+            but falling in love with you was beyond my control.  
+            <br><br>
+            Forever yours 💕
+        </div>
+    </div>
+</div>
+
+<script>
+function confettiBlast() {
+    for (let i = 0; i < 60; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor =
+            ["#ff4d6d", "#ffb3c6", "#ffd6e8", "#fff"][Math.floor(Math.random() * 4)];
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
